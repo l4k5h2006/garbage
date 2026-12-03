@@ -1,0 +1,8 @@
+.git
+.venv
+node_modules
+data/reports.db*
+data/uploads
+data/masks
+storage
+*.zip

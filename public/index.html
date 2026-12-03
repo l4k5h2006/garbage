@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garbage Detection System</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">Urban Waste Mapping Platform</p>
+      <h1>Garbage Detection System</h1>
+    </div>
+    <nav>
+      <a href="#map-section">Map</a>
+      <a href="#report">Report</a>
+      <a href="#dashboard">Dashboard</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h2>Spot illegal dumping. Let AI measure it.</h2>
+        <p>Upload a photo, pin the location, and the system traces the exact pixels of the waste, estimates its area and type, and points you to the nearest legal disposal site.</p>
+      </div>
+      <div class="metrics" aria-label="City totals">
+        <div><strong id="mReports">0</strong><span>Reports</span></div>
+        <div><strong id="mArea">0</strong><span>m² of waste</span></div>
+        <div><strong id="mWeight">0</strong><span>kg (est.)</span></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card" id="map-section">
+        <div class="card-head">
+          <h3>City waste map</h3>
+          <div class="toggle" role="group" aria-label="Map layer">
+            <button type="button" id="btnMarkers" class="on">Markers</button>
+            <button type="button" id="btnHeat">Heatmap</button>
+          </div>
+        </div>
+        <div id="map" role="application" aria-label="Map of reported dump sites"></div>
+        <p class="hint">Click the map to set the location for a new report. Green pins are legal disposal points.</p>
+      </div>
+
+      <form class="card" id="report" autocomplete="on">
+        <div class="card-head"><h3>Report a dump site</h3></div>
+        <div class="form-grid">
+          <label>Full name<input name="name" required /></label>
+          <label>Email<input name="email" type="email" required /></label>
+          <label>Phone<input name="phone" type="tel" pattern="[0-9+\-\s]{8,15}" required /></label>
+          <label>Urgency
+            <select name="urgency">
+              <option>Normal</option><option>Needs attention soon</option><option>Health risk</option><option>Blocking road</option>
+            </select>
+          </label>
+          <label class="wide">Address / landmark<input name="address" placeholder="Street, locality, nearby landmark" /></label>
+          <div class="wide loc-row">
+            <span id="locText">No location set. Use GPS or click the map.</span>
+            <button type="button" class="secondary" id="btnGps">Use my location</button>
+          </div>
+          <label class="wide">Notes<textarea name="notes" rows="2" placeholder="Smell, drainage blockage, road obstruction…"></textarea></label>
+          <label>Approx. width of scene (m)
+            <input name="sceneWidthM" type="number" min="0.5" max="30" step="0.5" value="4" />
+            <small>Enter a rough estimate.</small>
+          </label>
+          <label class="upload">Photo of the waste
+            <input id="wasteImage" name="wasteImage" type="file" accept="image/jpeg,image/png,image/webp" required />
+          </label>
+        </div>
+        <div class="preview"><img id="preview" alt="" hidden /></div>
+        <input type="hidden" name="lat" id="lat" /><input type="hidden" name="lng" id="lng" />
+        <div class="actions">
+          <button type="submit" id="btnSubmit">Analyse &amp; submit</button>
+        </div>
+        <p id="msg" class="msg" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card result" id="result" hidden>
+      <div class="card-head"><h3>AI analysis result</h3><span class="pill" id="rType"></span></div>
+      <div class="result-grid">
+        <div>
+          <img id="rMask" alt="Segmentation overlay of the waste pile" />
+          <div class="legend">
+            <span><i class="sw plastic"></i>Plastic</span><span><i class="sw organic"></i>Organic</span>
+            <span><i class="sw cnd"></i>C&amp;D</span><span><i class="sw other"></i>Other</span>
+          </div>
+        </div>
+        <div>
+          <dl class="facts">
+            <div><dt>Area</dt><dd id="rArea"></dd></div>
+            <div><dt>Volume</dt><dd id="rVol"></dd></div>
+            <div><dt>Weight</dt><dd id="rWeight"></dd></div>
+            <div><dt>Piles</dt><dd id="rRegions"></dd></div>
+          </dl>
+          <div id="rBars" class="bars"></div>
+          <h4>Eco-suggestions</h4>
+          <p id="rAdvice"></p>
+          <ul id="rPoints" class="points"></ul>
+          <p class="hint" id="rMethod"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" id="dashboard">
+      <div class="card-head">
+        <h3>Dashboard</h3>
+        <form id="filterForm" class="filter">
+          <input id="filterEmail" type="email" placeholder="Your email to see your reports" />
+          <button type="submit" class="secondary">My reports</button>
+          <button type="button" class="secondary" id="btnAll">All</button>
+        </form>
+      </div>
+      <div class="breakdown" id="breakdown"></div>
+      <div id="list" class="list"></div>
+    </section>
+  </main>
+
+  <footer>CSE A4 · 5th Semester · Laksh Mehta &amp; Nitish Gorka</footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat@0.2.0/dist/leaflet-heat.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

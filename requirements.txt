@@ -1,0 +1,5 @@
+opencv-python-headless>=4.8
+numpy>=1.24
+# Optional, for the SAM back-end (also download sam_vit_b_01ec64.pth and set SAM_CHECKPOINT):
+# torch
+# segment-anything

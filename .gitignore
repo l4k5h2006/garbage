@@ -1,0 +1,9 @@
+.venv/
+node_modules/
+__pycache__/
+data/reports.db*
+data/uploads/*
+data/masks/*
+!data/uploads/.gitkeep
+!data/masks/.gitkeep
+storage/
