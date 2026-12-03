@@ -44,3 +44,4 @@ compute area/volume/weight) -> **Result** stored in SQLite, marker appears on th
 POST `/api/reports` (multipart) · GET `/api/reports[?email=]` · GET `/api/stats` · GET `/api/disposal-points`
 # garbage
 # garbage
+# garbage
