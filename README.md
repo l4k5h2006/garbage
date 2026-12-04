@@ -42,9 +42,6 @@ compute area/volume/weight) -> **Result** stored in SQLite, marker appears on th
 
 ## API
 POST `/api/reports` (multipart) · GET `/api/reports[?email=]` · GET `/api/stats` · GET `/api/disposal-points`
-# garbage
-# garbage
-# garbage
-# garbage
-# garbage
-# garbage
+
+## Deployment
+The project is deployed on [Railway](https://garbage-production-6cef82f1.up.railway.app/)
