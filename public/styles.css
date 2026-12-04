@@ -78,3 +78,8 @@ footer { text-align: center; color: var(--muted); padding: 20px; font-size: .85r
   .form-grid { grid-template-columns: 1fr; }
   .facts { grid-template-columns: repeat(2, 1fr); }
 }
+.pills { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.pill.urg.low { background: #e3f3e9; color: #16603b; }
+.pill.urg.medium { background: #fff3cd; color: #7a5b00; }
+.pill.urg.high { background: #ffe0cc; color: #a34200; }
+.pill.urg.critical { background: #f9d6d2; color: #9c1c10; }

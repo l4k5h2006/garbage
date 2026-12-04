@@ -52,9 +52,12 @@
           <label>Full name<input name="name" required /></label>
           <label>Email<input name="email" type="email" required /></label>
           <label>Phone<input name="phone" type="tel" pattern="[0-9+\-\s]{8,15}" required /></label>
-          <label>Urgency
-            <select name="urgency">
-              <option>Normal</option><option>Needs attention soon</option><option>Health risk</option><option>Blocking road</option>
+          <label>Primary problem
+            <select name="primaryProblem">
+              <option>Road obstruction</option>
+              <option>Smell</option>
+              <option>Drainage block</option>
+              <option value="Others" selected>Others</option>
             </select>
           </label>
           <label class="wide">Address / landmark<input name="address" placeholder="Street, locality, nearby landmark" /></label>
@@ -81,7 +84,7 @@
     </section>
 
     <section class="card result" id="result" hidden>
-      <div class="card-head"><h3>AI analysis result</h3><span class="pill" id="rType"></span></div>
+      <div class="card-head"><h3>AI analysis result</h3><span class="pills"><span class="pill" id="rType"></span><span class="pill urg" id="rUrgency"></span></span></div>
       <div class="result-grid">
         <div>
           <img id="rMask" alt="Segmentation overlay of the waste pile" />
@@ -97,6 +100,7 @@
             <div><dt>Weight</dt><dd id="rWeight"></dd></div>
             <div><dt>Piles</dt><dd id="rRegions"></dd></div>
           </dl>
+          <p class="hint" id="rUrgencyWhy"></p>
           <div id="rBars" class="bars"></div>
           <h4>Eco-suggestions</h4>
           <p id="rAdvice"></p>

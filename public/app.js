@@ -120,6 +120,10 @@ $("#wasteImage").addEventListener("change", (e) => {
 function showResult({ report: r, suggestions: s }) {
   $("#result").hidden = false;
   $("#rType").textContent = `${r.wasteType} waste`;
+  const u = $("#rUrgency");
+  u.textContent = `${r.urgency} urgency · ${r.urgencyScore}/100`;
+  u.className = `pill urg ${String(r.urgency).toLowerCase()}`;
+  $("#rUrgencyWhy").textContent = "Urgency depends on the waste area, the waste type and the primary problem you chose.";
   $("#rMask").src = r.maskUrl;
   $("#rArea").textContent = `${r.areaSqm} m²`;
   $("#rVol").textContent = `${r.volumeM3} m³`;
